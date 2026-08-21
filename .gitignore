@@ -1,0 +1,41 @@
+# ===== 敏感配置：数据库密码 / API key，一律不入库 =====
+.env
+.env.*
+!.env.example
+
+# ===== Python 缓存 =====
+__pycache__/
+*.pyc
+*.pyo
+*.log
+
+# ===== 爬虫调试残留（非交付内容）=====
+crawler_output/_raw_*.txt
+
+# ===== 知识库构建产物（scripts/build_knowledge_base.py 可再生，不入库）=====
+backend/data/chroma_kb/
+
+# ===== 模块一 隐患图片上传（运行期产物，不入库）=====
+backend/data/uploads/
+
+# ===== 运行期日志（*.txt 后缀绕过了上面的 *.log 规则）=====
+backend/logs_*
+
+# ===== 本地工具配置 / 测试素材 / 备份包（不入库）=====
+.claude/
+施工现场隐患图片/
+docs.zip
+
+crawler_output_generated_backup/
+
+# ===== 公开仓库隐藏项：内部过程文档 / 个人待办 / 测试过程数据 =====
+docs/
+todo.md
+backend/data/rejected_examples.json
+backend/data/eval/exp*.json
+backend/data/eval/stab_*.json
+
+# ===== 本地诊断脚本与临时产物（不入库）=====
+backend/scripts/_*.py
+backend/tmp_test_*.docx
+backend/tmp_test_*.pptx

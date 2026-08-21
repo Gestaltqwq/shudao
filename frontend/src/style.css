@@ -1,0 +1,359 @@
+/* ==========================================================================
+   蜀道安全助手 · 全局设计系统「蜀道 · 青石黛」（第二版：形态重设计）
+   视觉母题：蜀道山行——青泥栈道、石刻碑文、印章题跋、暖纸面。
+   设计目标（2026-08-14 重设计）：彻底摆脱「通用后台模板 / AI 生成感」——
+   1. 形态：白卡片 → 暖纸面（顶部题跋细线 + 轻微纸纹）；表格 → 斑马纹暖化；
+   2. 文字：页面标题统一「章节题跋」式（左侧竖线 + 衬线字 + 宽字距），弃无衬线大标题；
+   3. 细节：按钮/输入框圆角收小、描边更实；卡片阴影趋平（纸感）；
+   4. 结构：登录页/首页重做（见各组件），此处提供全局令牌与通用规则。
+   本文件在 element-plus/dist/index.css 之后引入，:root 覆写优先级更高，全局生效。
+   ========================================================================== */
+
+:root {
+  /* ---- 品牌主色：黛青（替代 Element Plus 默认蓝 #409eff） ---- */
+  --el-color-primary: #1e5a52;
+  --el-color-primary-light-3: #4c7f77;
+  --el-color-primary-light-5: #7aa19a;
+  --el-color-primary-light-7: #a9c2be;
+  --el-color-primary-light-8: #c2d5d2;
+  --el-color-primary-light-9: #e6efed;
+  --el-color-primary-dark-2: #17483f;
+
+  /* ---- 语义色：矿物系（朱砂 / 赭黄 / 青竹 / 青灰）---- */
+  --el-color-success: #2f9a6c;
+  --el-color-success-light-3: #5fb087;
+  --el-color-success-light-5: #8ec6a7;
+  --el-color-success-light-7: #bddcc8;
+  --el-color-success-light-8: #d2e7d9;
+  --el-color-success-light-9: #e9f4ee;
+  --el-color-success-dark-2: #247a55;
+
+  --el-color-warning: #b07a24;
+  --el-color-warning-light-3: #c79550;
+  --el-color-warning-light-5: #d8b27e;
+  --el-color-warning-light-7: #e7cfab;
+  --el-color-warning-light-8: #eedcbf;
+  --el-color-warning-light-9: #f7f0e3;
+  --el-color-warning-dark-2: #8c611c;
+
+  --el-color-danger: #b43a2c;
+  --el-color-danger-light-3: #c6675b;
+  --el-color-danger-light-5: #d89389;
+  --el-color-danger-light-7: #eabfb8;
+  --el-color-danger-light-8: #f0d0ca;
+  --el-color-danger-light-9: #f9e9e6;
+  --el-color-danger-dark-2: #902e23;
+
+  --el-color-error: #b43a2c;
+  --el-color-error-light-3: #c6675b;
+  --el-color-error-light-5: #d89389;
+  --el-color-error-light-7: #eabfb8;
+  --el-color-error-light-8: #f0d0ca;
+  --el-color-error-light-9: #f9e9e6;
+  --el-color-error-dark-2: #902e23;
+
+  --el-color-info: #5f6d6b;
+  --el-color-info-light-3: #7f8a88;
+  --el-color-info-light-5: #9fa7a5;
+  --el-color-info-light-7: #bfc4c3;
+  --el-color-info-light-8: #d0d4d3;
+  --el-color-info-light-9: #eaedec;
+  --el-color-info-dark-2: #4c5755;
+
+  /* ---- 背景 / 表面 / 文字：暖纸调 ---- */
+  --el-bg-color-page: #f3f1ea; /* 页面：暖石板纸（更暖、更纸感） */
+  --el-bg-color: #fffdf8;      /* 卡片：暖白纸 */
+  --el-bg-color-overlay: #fffdf8;
+
+  --el-text-color-primary: #262b28;
+  --el-text-color-regular: #454d49;
+  --el-text-color-secondary: #6d7672;
+  --el-text-color-placeholder: #9ba39f;
+  --el-text-color-disabled: #bcc2bf;
+
+  /* ---- 边框：纸缘（比默认更实、更暖）---- */
+  --el-border-color: #d8d2c2;
+  --el-border-color-light: #e0dbc9;
+  --el-border-color-lighter: #e8e4d3;
+  --el-border-color-extra-light: #f1eee1;
+  --el-border-color-dark: #c2bba6;
+  --el-border-color-darker: #b4ac95;
+  --el-border-color-hover: #b4ac95;
+
+  /* ---- 填充 ---- */
+  --el-fill-color: #efecdf;
+  --el-fill-color-light: #f3f0e5;
+  --el-fill-color-lighter: #f6f4ea;
+  --el-fill-color-extra-light: #f8f7ef;
+  --el-fill-color-dark: #e3decb;
+  --el-fill-color-darker: #d7d1ba;
+  --el-fill-color-blank: #fffdf8;
+
+  /* ---- 圆角 / 阴影：纸感（圆角收敛、阴影趋平）---- */
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 3px;
+  --el-border-radius-round: 999px;
+  --el-border-radius-circle: 100%;
+
+  --el-box-shadow: 0 1px 3px rgba(60, 50, 20, 0.06), 0 2px 8px rgba(60, 50, 20, 0.05);
+  --el-box-shadow-light: 0 1px 2px rgba(60, 50, 20, 0.04);
+  --el-box-shadow-lighter: 0 1px 1px rgba(60, 50, 20, 0.03);
+  --el-box-shadow-dark: 0 8px 28px rgba(40, 30, 10, 0.16);
+  --el-mask-color: rgba(24, 30, 28, 0.55);
+  --el-mask-color-extra-light: rgba(24, 30, 28, 0.3);
+
+  /* ---- 菜单（侧栏玄青墨）---- */
+  --el-menu-bg-color: #101d1b;
+  --el-menu-text-color: #8fa6a1;
+  --el-menu-active-color: #fffdf8;
+  --el-menu-hover-bg-color: #182b28;
+  --el-menu-item-height: 42px;
+  --el-menu-sub-item-height: 38px;
+
+  /* ---- 品牌扩展 token ---- */
+  --brand: #1e5a52;            /* 黛青 */
+  --brand-dark: #17483f;
+  --brand-soft: #e7eeea;       /* 黛青浅底 */
+  --brand-deep: #101d1b;       /* 玄青墨（侧栏） */
+  --cinnabar: #b43a2c;         /* 朱砂（印章/警示点缀） */
+  --gold: #b07a24;             /* 赭金（题跋/点睛） */
+  --paper: #fffdf8;            /* 暖白纸面 */
+  --paper-deep: #f3f1ea;       /* 页面纸底 */
+  --ink: #262b28;              /* 墨色 */
+
+  --shadow-card: 0 1px 2px rgba(60, 50, 20, 0.04), 0 2px 8px rgba(60, 50, 20, 0.05);
+  --shadow-overlay: 0 8px 28px rgba(40, 30, 10, 0.16);
+
+  /* 品牌衬线字体（蜀道碑刻/题跋字：宋体衬线 + 宽字距） */
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif;
+  /* 正文：人文无衬线（更接近纸媒排版，非系统默认） */
+  --font-sans: 'PingFang SC', 'Source Han Sans SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--el-text-color-primary);
+  background-color: var(--el-bg-color-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--el-color-primary);
+  text-decoration: none;
+}
+
+/* 滚动条：暖灰细滑块 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c6c4b8;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aca99a;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==========================================================================
+   通用形态（去模板感核心）：
+   1. 页面容器 + 章节题跋标题
+   2. 卡片：暖纸面 + 顶部题跋细线
+   3. 表格：斑马纹暖化、表头衬线
+   4. 按钮/输入框：圆角收敛、描边纸缘
+   ========================================================================== */
+
+.page-container {
+  padding: 20px 22px;
+}
+
+/* ---- 章节题跋标题：左竖线 + 衬线 + 宽字距（替代无衬线大标题） ---- */
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.section-title::before {
+  content: '';
+  align-self: stretch;
+  width: 3px;
+  background: linear-gradient(180deg, var(--brand), var(--brand-soft));
+  border-radius: 2px;
+}
+.section-title .st-main {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.section-title .st-sub {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--el-text-color-secondary);
+}
+
+/* ---- 卡片：暖纸面 + 顶部题跋细线 + 趋平阴影 ---- */
+.el-card {
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 6px;
+  background-color: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+.el-card.is-hover-shadow:hover {
+  box-shadow: 0 2px 6px rgba(60, 50, 20, 0.06), 0 6px 20px rgba(60, 50, 20, 0.08);
+}
+/* 卡片头部：题跋式（衬线 + 分隔线） */
+.el-card__header {
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  padding: 12px 16px;
+}
+.el-card__header .block-title,
+.el-card__header .card-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+/* 过滤卡片（工具栏）：无头部，顶部加一道黛青细线 */
+.filter-card {
+  border-top: 2px solid var(--brand);
+}
+.filter-card .el-card__body {
+  padding: 12px 16px;
+}
+
+/* ---- 表格：斑马纹暖化、表头衬线 ---- */
+.el-table {
+  --el-table-border-color: var(--el-border-color-lighter);
+  --el-table-header-bg-color: #f5f2e7;
+  --el-table-row-hover-bg-color: #f4f1e4;
+  --el-table-tr-bg-color: var(--paper);
+  font-size: 13px;
+}
+.el-table th.el-table__cell {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #3a423e;
+  font-weight: 600;
+}
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: #f8f6ec;
+}
+
+/* ---- 按钮：圆角收敛、纸缘描边、黛青主色 ---- */
+.el-button {
+  border-radius: 4px;
+  font-weight: 500;
+}
+.el-button--primary {
+  --el-button-bg-color: var(--brand);
+  --el-button-border-color: var(--brand);
+  --el-button-hover-bg-color: var(--brand-dark);
+  --el-button-hover-border-color: var(--brand-dark);
+  --el-button-active-bg-color: var(--brand-dark);
+  --el-button-active-border-color: var(--brand-dark);
+}
+
+/* ---- 输入/选择：纸缘 ---- */
+.el-input__wrapper,
+.el-textarea__inner {
+  border-radius: 4px;
+  background-color: #fffcf4;
+  box-shadow: 0 0 0 1px var(--el-border-color) inset;
+}
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--brand) inset;
+}
+
+/* ---- 分页：暖化 ---- */
+.el-pagination {
+  --el-pagination-button-bg-color: transparent;
+}
+
+/* ---- 标签：矿物系底 ---- */
+.el-tag {
+  border-radius: 3px;
+}
+
+/* ---- 弹窗：纸面 ---- */
+.el-dialog {
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-overlay);
+}
+.el-dialog__title {
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+}
+
+/* ---- 侧栏子菜单浮层（折叠态 teleport 到 body）---- */
+.el-menu--popup .el-menu-item.is-active {
+  background-color: var(--brand);
+  color: #fffdf8;
+}
+
+/* ---- 品牌字：宋体衬线 + 宽字距（logo / 主标题）---- */
+.brand-font {
+  font-family: var(--font-serif);
+  letter-spacing: 0.08em;
+}
+
+/* ---- 页面头：章节题跋式（左竖线 + 衬线标题 + 副题），统一各页 .page-head/.page-title ---- */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--brand);
+}
+.page-head .page-title,
+.page-head > div > h2.page-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.page-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---- 筛选卡片统一顶部黛青线（各页 filter-card / toolbar 容器）---- */
+.el-card.filter-card {
+  border-top: 2px solid var(--brand);
+  margin-bottom: 14px;
+}
+.el-card.filter-card .el-card__body {
+  padding: 12px 16px;
+}
+
+/* 卡片内小标题：衬线 */
+.block-title {
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+}
